@@ -1,0 +1,5 @@
+dist/
+/video_*.mp4
+.wrangler/
+node_modules/
+.DS_Store

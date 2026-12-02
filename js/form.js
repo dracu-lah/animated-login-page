@@ -116,7 +116,8 @@
     }
     function showWelcome(name) {
       $('welcomeTitle').textContent = 'Welcome, ' + name;
-      loginView.hidden = true; welcomeView.hidden = false; $('logout').focus({ preventScroll: true });
+      loginView.hidden = true; welcomeView.hidden = false; $('welcomeTitle').focus({ preventScroll: true });
+      emit('welcome', {});
     }
     $('logout').addEventListener('click', function () {
       welcomeView.hidden = true; loginView.hidden = false;

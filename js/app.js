@@ -60,8 +60,10 @@
         case 'eye': releaseSad(1500); scene.set({ shy: d.visible }); break;   // a deliberate click may end it after 1.5 s (as in the video)
         case 'loading': forceClear(); scene.set({ loading: true, field: false }); gazeFromElement(document.getElementById('submit')); break;
         case 'fail': fail(); break;
-        case 'success': forceClear(); scene.set({ loading: false, joy: true, shy: false, field: false }); scene.hop(); setTimeout(scene.hop, 1100); setTimeout(scene.hop, 2200); break;
-        case 'reset': forceClear(); scene.set({ joy: false, shy: false, loading: false, field: false }); break;
+        case 'success': forceClear(); scene.set({ loading: false, joy: true, shy: false, field: false }); scene.hop(); setTimeout(scene.hop, 1100); setTimeout(scene.hop, 2200);
+          if (window.Confetti) Confetti.celebrate(svg); break;   // pop from the characters, then cannons from the corners
+        case 'welcome': if (window.Confetti) Confetti.rain(1600); break;   // a last shower as the thank-you appears
+        case 'reset': if (window.Confetti) Confetti.clear(); forceClear(); scene.set({ joy: false, shy: false, loading: false, field: false }); break;
       }
     });
     addEventListener('resize', function () { if (focusedEl) gazeFromElement(focusedEl); });

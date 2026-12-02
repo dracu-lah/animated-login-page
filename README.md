@@ -9,7 +9,7 @@ Vanilla HTML, CSS and JavaScript with inline SVG. No build step, no dependencies
 
 ## Inspiration
 
-About a year ago a senior colleague sent me a short screen recording of an animated-characters login page and asked whether I could build it. This project is that attempt: a recreation, as close as I could measure, of the login screen in that recording. The recording is kept in [`reference/`](reference/) so you can compare it with the result: [`reference/video_2026-12-02_14-49-26.mp4`](reference/video_2026-12-02_14-49-26.mp4), plus stills in [`reference/frames/`](reference/frames/).
+About a year ago, while I was job hunting, [Saiprasad Balasubramanian](https://saiprasad.io/) ([LinkedIn](https://www.linkedin.com/in/saiprasadbala/)) reached out to me out of nowhere. He helped me rewrite my resume, got me ready for interviews and kept telling me not to give up. At some point he shared a short screen recording of an animated-characters login page and asked whether I could build it. This project is that, finished a year later, and it is for him: a recreation, as close as I could measure, of the login screen in that recording. The recording is kept in [`reference/`](reference/) so you can compare it with the result: [`reference/video_2026-12-02_14-49-26.mp4`](reference/video_2026-12-02_14-49-26.mp4), plus stills in [`reference/frames/`](reference/frames/).
 
 The original design and animation idea belong to whoever made that recording; I do not know the original author. Only the login half of the video was recreated. If you are the author and want credit added or the video removed, open an issue.
 
@@ -25,6 +25,7 @@ The original design and animation idea belong to whoever made that recording; I 
 - Focusing a field turns them towards the form. They lean with the caret while you type.
 - Revealing the password makes them look away.
 - A failed login keeps the sad pose for at least 3.2 s (6.5 s at most). A valid login hops three times, then shows a welcome view.
+- A successful login throws confetti in the characters' colours and shows a note that this is a demo page. A GitHub icon links back here.
 - Validation: email format, password of at least 8 characters, errors on blur and submit, `aria-*` attributes, "Remember for 30 days" via `localStorage`.
 - Fake auth for the demo: `anna@gmail.com` with `Password123` succeeds, anything else fails. Replace `authenticate()` in `js/form.js` with a real API call.
 - Responsive: split layout from 860 px, stacked layout below. `prefers-reduced-motion` is respected.

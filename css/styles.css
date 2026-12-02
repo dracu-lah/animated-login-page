@@ -18,6 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-web
 .card{position:relative;background:var(--card);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;padding:clamp(28px,8.6dvh,96px) clamp(24px,4vw,64px) 28px;min-height:calc(100dvh - 2*clamp(10px,1vw,14px))}
 .card-main{width:100%;max-width:404px;display:flex;flex-direction:column;align-items:center;flex:1}
 .logo{display:block;width:50px;height:50px;margin-bottom:clamp(16px,7.9dvh,86px)}
+h1:focus{outline:none}
 h1{margin:0;font-size:clamp(28px,2.95vw,42px);line-height:1.1;font-weight:600;letter-spacing:-.01em;text-align:center}
 .sub{margin:14px 0 clamp(26px,5.2dvh,56px);font-size:14px;color:var(--ink-2);text-align:center}
 
@@ -62,6 +63,13 @@ form{width:100%;display:flex;flex-direction:column}
 .form-err{text-align:center;margin:8px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+.gh{position:absolute;top:clamp(14px,2.2dvh,22px);right:clamp(14px,1.6vw,22px);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);transition:background .2s,transform .2s}
+.gh svg{width:24px;height:24px}
+.gh:hover{background:#F4F1F7;transform:rotate(-8deg) scale(1.06)}
+.gh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.demo-note{margin:6px 0 0;max-width:340px;padding:14px 18px;border-radius:16px;background:#F4F1F7;font-size:13px;line-height:1.55;color:var(--ink-2);text-align:center;animation:note-in .6s .25s both cubic-bezier(.2,.8,.2,1)}
+.demo-note strong{color:var(--ink);font-weight:600}
+@keyframes note-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 .foot{margin:auto 0 0;padding-top:24px;font-size:12px;color:var(--ink)}
 .foot a{color:var(--ink);font-weight:600;text-decoration:none}
 .foot a:hover{text-decoration:underline}
@@ -75,6 +83,9 @@ form{width:100%;display:flex;flex-direction:column}
   .scene{width:min(84%,400px);max-height:28dvh}
   .card{border-radius:28px 28px 0 0;min-height:0;padding:22px 24px max(22px,env(safe-area-inset-bottom))}
   .logo{width:40px;height:40px;margin-bottom:10px}
+  /* phones: the icon leaves the card's rounded corner and sits on the grey scene area, clear of the logo */
+  .gh{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:5;width:44px;height:44px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .gh:hover{background:#fff}
   h1{font-size:30px}
   .sub{margin:8px 0 14px}
   .field{margin-bottom:6px}

@@ -5,7 +5,7 @@
   var svg = document.getElementById('scene');
   var scene = Scene.create(svg, { reduced: reduced });
   var hoverPointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var sadTimer = 0, sadHoldUntil = 0, sadSince = 0, surged = false, focusedEl = null;
+  var sadTimer = 0, sadSince = 0, surged = false, focusedEl = null;
   var SAD_HOLD_MS = 3200, SAD_MAX_MS = 6500;   // failure pose is always visible for 3.2 s, then clears on the next edit or after 6.5 s
 
   // ---- test hooks ----
@@ -27,7 +27,7 @@
     var b = el.getBoundingClientRect();
     gazeFromPoint(b.left + b.width * 0.5, b.top + b.height * 0.5);
   }
-  function forceClear() { clearTimeout(sadTimer); sadHoldUntil = 0; scene.set({ sad: false }); }
+  function forceClear() { clearTimeout(sadTimer); scene.set({ sad: false }); }
   // gentle release: incidental events (focus, typing, eye toggle) cannot cut the failure pose short
   function releaseSad(minMs) {
     var left = sadSince + (minMs || SAD_HOLD_MS) - performance.now();
@@ -36,7 +36,7 @@
   }
   function fail() {
     clearTimeout(sadTimer);
-    sadSince = performance.now(); sadHoldUntil = sadSince + SAD_HOLD_MS;
+    sadSince = performance.now();
     scene.set({ sad: true, loading: false, joy: false }); scene.jolt();
     if (navigator.vibrate && !hoverPointer) navigator.vibrate([30, 40, 30]);
     sadTimer = setTimeout(forceClear, SAD_MAX_MS);
@@ -62,7 +62,6 @@
         case 'fail': fail(); break;
         case 'success': forceClear(); scene.set({ loading: false, joy: true, shy: false, field: false }); scene.hop(); setTimeout(scene.hop, 1100); setTimeout(scene.hop, 2200); break;
         case 'reset': forceClear(); scene.set({ joy: false, shy: false, loading: false, field: false }); break;
-        case 'hover': if (hoverPointer === false) break; break;
       }
     });
     addEventListener('resize', function () { if (focusedEl) gazeFromElement(focusedEl); });

@@ -69,7 +69,6 @@
       var show = pw.type === 'password';
       pw.type = show ? 'text' : 'password';
       eye.setAttribute('aria-pressed', String(show));
-      eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
       var pos = pw.value.length; pw.focus({ preventScroll: true }); try { pw.setSelectionRange(pos, pos); } catch (e) {}
       emit('eye', { visible: show });
     });
@@ -88,15 +87,16 @@
       if (!okE || !okP) { (okE ? pw : email).focus(); emit('fail', { reason: 'client' }); return; }
       busy = true; setBtn('loading'); emit('loading', {});
       var minSpin = new Promise(function (r) { setTimeout(r, LOGIN_LATENCY_MS === 0 ? 0 : 650); });   // spinner never flashes: the reaction needs a beat
-      Promise.all([authenticate(email.value.trim(), pw.value), minSpin]).then(function (all) {
+      var attempt = authenticate(email.value.trim(), pw.value).catch(function () { return { ok: false, message: 'Could not reach the server. Try again.' }; });
+      Promise.all([attempt, minSpin]).then(function (all) {
         var res = all[0];
-        busy = false;
         if (res.ok) {
+          // stay busy through the celebration so a second submit cannot start while the welcome view is pending
           setBtn('done'); saveRemember();
           emit('success', { name: res.name });
           setTimeout(function () { showWelcome(res.name); }, 3000);   // let the celebration play
         } else {
-          setBtn(null); formErr.textContent = res.message; emit('fail', { reason: 'server' });
+          busy = false; setBtn(null); formErr.textContent = res.message; emit('fail', { reason: 'server' });
         }
       });
     });
@@ -120,9 +120,9 @@
     }
     $('logout').addEventListener('click', function () {
       welcomeView.hidden = true; loginView.hidden = false;
-      pw.value = ''; pw.type = 'password'; eye.setAttribute('aria-pressed', 'false'); eye.setAttribute('aria-label', 'Show password');
+      pw.value = ''; pw.type = 'password'; eye.setAttribute('aria-pressed', 'false');
       touched.email = touched.password = false; setError('email', ''); setError('password', ''); formErr.textContent = '';
-      setBtn(null); emit('reset', {});
+      busy = false; setBtn(null); emit('reset', {});
     });
 
     $('google').addEventListener('click', function () { emit('google', {}); });

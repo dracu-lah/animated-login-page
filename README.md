@@ -48,4 +48,4 @@ DEPLOY.md           how the demo is deployed (Cloudflare Pages)
 ## Notes
 
 - Poppins is self-hosted (SIL Open Font License).
-- No licence has been chosen for this code yet.
+- The code is MIT licensed (see [`LICENSE`](LICENSE)). The reference video and its frames in `reference/` are not mine and are not covered by that licence.

@@ -7,12 +7,20 @@
   var params = new URLSearchParams(location.search);
   var LOGIN_LATENCY_MS = params.has('latency') ? Number(params.get('latency')) : 900;
 
-  /* Swap point for a real API. Resolve {ok:true,name} or {ok:false,message}. */
+  /* Demo name for the welcome view: "nevil.k@x.com" -> "Nevil". */
+  function nameFromEmail(email) {
+    var first = (email.split('@')[0].split(/[._\-+]/)[0] || '').replace(/[^a-z]/gi, '');
+    return first ? first.charAt(0).toUpperCase() + first.slice(1).toLowerCase() : 'there';
+  }
+
+  /* Swap point for a real API. Resolve {ok:true,name} or {ok:false,message}.
+     Demo rule: any valid email and password signs in, so every visitor can see the happy path.
+     A password that starts with "wrong" is rejected, so the sad characters can be shown on purpose. */
   function authenticate(email, password) {
     return new Promise(function (resolve) {
       setTimeout(function () {
-        if (email.toLowerCase() === 'anna@gmail.com' && password === 'Password123') resolve({ ok: true, name: 'Anna' });
-        else resolve({ ok: false, message: 'Incorrect email or password.' });
+        if (/^wrong/i.test(password)) resolve({ ok: false, message: 'Incorrect email or password.' });
+        else resolve({ ok: true, name: nameFromEmail(email) });
       }, LOGIN_LATENCY_MS);
     });
   }

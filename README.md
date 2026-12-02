@@ -27,7 +27,7 @@ The original design and animation idea belong to whoever made that recording; I 
 - A failed login keeps the sad pose for at least 3.2 s (6.5 s at most). A valid login hops three times, then shows a welcome view.
 - A successful login throws confetti in the characters' colours and shows a note that this is a demo page. A GitHub icon links back here.
 - Validation: email format, password of at least 8 characters, errors on blur and submit, `aria-*` attributes, "Remember for 30 days" via `localStorage`.
-- Fake auth for the demo: `anna@gmail.com` with `Password123` succeeds, anything else fails. Replace `authenticate()` in `js/form.js` with a real API call.
+- Fake auth for the demo: any valid email and a password of 8 or more characters signs in (the welcome view uses the name from the email). A password that starts with "wrong" is rejected so you can see the sad characters on purpose. Replace `authenticate()` in `js/form.js` with a real API call.
 - Responsive: split layout from 860 px, stacked layout below. `prefers-reduced-motion` is respected.
 
 Query parameters for testing: `?latency=0` (no fake server delay), `?pose=idle|field|shy|sad|joy`, `?freeze=<ms>` (arrival at a fixed time), `?manual` (drive the animation clock yourself).

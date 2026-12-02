@@ -64,7 +64,7 @@ Exit rules: `sad` clears on any input, focus change, eye toggle or after 4 s. `s
 - Email: required, `^[^\s@]+@[^\s@]+\.[^\s@]{2,}$`. Password: required, min 8 chars.
 - Validate on blur (after first touch) and on submit; errors clear live once valid. Error = red underline + 12 px message, `aria-invalid`, `aria-describedby`, `aria-live=polite`.
 - Invalid submit: focus the first invalid field, `sad` pose, no request.
-- Valid submit: button shows spinner, `loading` pose, `LOGIN_LATENCY_MS` (default 900, override `?latency=0`), then fake auth stub `authenticate(email, password)`: success only for `anna@gmail.com` / `Password123`; anything else fails with "Incorrect email or password." under the button (`role=alert`) and the `sad` pose. This one function is the swap point for a real API.
+- Valid submit: button shows spinner, `loading` pose, `LOGIN_LATENCY_MS` (default 900, override `?latency=0`), then fake auth stub `authenticate(email, password)`: any valid email and password signs in (changed 2026-12-02 so every visitor sees the happy path); a password starting with "wrong" fails with "Incorrect email or password." under the button (`role=alert`) and the `sad` pose. This one function is the swap point for a real API.
 - Success: `joy` pose with hop, button shows a check, card swaps to a "Welcome, Anna" state with a "Log out" link that resets everything.
 - Remember for 30 days: checked by default; on success stores the email in `localStorage` with a 30 day expiry and prefills it next visit.
 - Eye button: `aria-pressed`, toggles `type=password|text`, icon swaps open/closed, drives `shy`.

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 110 620 520" width="620" height="520" role="img" aria-label="Four friendly characters">
+  <rect id="purple" x="270" y="135" width="220" height="477" fill="#5B1FFD"/>
+  <rect id="black" x="428" y="275" width="135" height="337" fill="#17181D"/>
+  <path id="orange" d="M125 612A183.5 184 0 0 1 492 612Z" fill="#FD762A"/>
+  <path id="yellow" d="M528 612V440A77.5 77.5 0 0 1 683 440V612Z" fill="#E5C00A"/>
+  <!-- purple face -->
+  <g id="purple-face">
+    <circle cx="374" cy="167" r="7" fill="#fff"/><circle cx="374" cy="167" r="3.6" fill="#1B0B5C"/>
+    <circle cx="439" cy="167" r="7" fill="#fff"/><circle cx="439" cy="167" r="3.6" fill="#1B0B5C"/>
+    <ellipse cx="406" cy="194" rx="11" ry="4" fill="#2A0F5C"/>
+  </g>
+  <!-- black face -->
+  <g id="black-face">
+    <circle cx="483" cy="308" r="11" fill="#fff"/><circle cx="483" cy="308" r="6" fill="#19151A"/>
+    <circle cx="518" cy="308" r="11" fill="#fff"/><circle cx="518" cy="308" r="6" fill="#19151A"/>
+  </g>
+  <!-- orange face -->
+  <g id="orange-face" fill="#2A0A08">
+    <circle cx="300" cy="538" r="9"/><circle cx="386" cy="538" r="9"/>
+    <path d="M327 551H361A17 14 0 0 1 327 551Z"/>
+  </g>
+  <!-- yellow face -->
+  <g id="yellow-face">
+    <circle cx="583" cy="420" r="5" fill="#1A1208"/>
+    <path id="beak" d="M610 449H707" stroke="#1A1208" stroke-width="8" fill="none"/>
+  </g>
+</svg>
